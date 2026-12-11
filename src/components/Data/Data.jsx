@@ -1,7 +1,6 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import MovieList from '../MovieList/MovieList'
-import Header from './../Header/Header'
 export default function Data() {
   const [data, setData] = useState([])
   const [pageCount, setPageCount] = useState(0)
@@ -28,7 +27,6 @@ export default function Data() {
 
   useEffect(()=> {
     getAllData()
-    console.log(data);
   }, [])
 
   
