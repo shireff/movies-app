@@ -8,16 +8,14 @@ export default function MovieDe() {
   const [mo, setMo] = useState([])
 
 
-  async function getMoDe () {
-    const res = await axios.get(
-      `https://api.themoviedb.org/3/movie/${params.id}?api_key=52ef927bbeb21980cd91386a29403c78&language=en-US`)
-    const finalData = res.data
-    setMo(finalData)
-  }
-
-  useEffect(() =>{
-    getMoDe()
-  }, [])
+  useEffect(() => {
+    async function getMovie () {
+      const res = await axios.get(
+        `https://api.themoviedb.org/3/movie/${params.id}?api_key=52ef927bbeb21980cd91386a29403c78&language=en-US`)
+      setMo(res.data)
+    }
+    getMovie()
+  }, [params.id])
   
   return (
     <>
