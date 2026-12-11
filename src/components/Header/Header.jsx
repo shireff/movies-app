@@ -10,11 +10,8 @@ import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import { Link } from 'react-router-dom';
 import style from './Header.module.css'
-import axios from 'axios';
-import { useEffect, useState } from 'react'
 
-export default function SearchAppBar({search}) {
-  const [data, setData] = useState([])
+export default function SearchAppBar() {
   const Search = styled('div')(({ theme }) => ({
     position: 'relative',
     borderRadius: theme.shape.borderRadius,
@@ -56,13 +53,6 @@ export default function SearchAppBar({search}) {
       },
     },
   }));
-
-  async function search (word) {
-    const res = await axios.get(`https://api.themoviedb.org/3/movie/popular?api_key=52ef927bbeb21980cd91386a29403c78&query=${word}&language=en-US&page=1`)
-    const finalData = res.data.results
-    setData(finalData)
-    on(word)
-  }
 
   // useEffect(()=> {
   //   on()
